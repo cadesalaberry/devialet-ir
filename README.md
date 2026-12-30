@@ -30,7 +30,6 @@ What we gained:
 
 What we gave up, knowingly:
 
-- **Automatic speaker discovery.** The Arduino version found the Phantom over mDNS at boot. The ESPHome version uses a configured address (editable from Home Assistant), so reserve a DHCP lease for the speaker.
 - **Some logic now lives in C++ snippets inside YAML** (key-hold handling, JSON parsing), which is less pleasant to edit than plain code.
 - **The status LED means something else** (see [LED](#led)).
 
@@ -51,7 +50,7 @@ Connect the KY-022: **S** (signal) to **D10**, the middle pin to **3V3**, and **
 
 ## Flashing
 
-Before flashing, set `speaker_address` in the `substitutions:` block of `devialet-ir.yaml` to the IP of your Phantom.
+The device finds a Phantom on the network by itself, and looks for it again if its address changes (the first key press after a change is lost). If you have several separate Phantom systems, set `speaker_address` in the `substitutions:` block of `devialet-ir.yaml` to the IP or `.local` name of the speaker to control.
 It is only the default: after flashing, change it from Home Assistant (*Speaker address*), or edit the substitution and run `esphome run` again.
 
 ```sh
@@ -75,7 +74,7 @@ The device is discovered automatically (Settings → Devices & services → ESPH
 | --- | --- |
 | `event.devialet_ir_ir_command` | Fires `volume_up`, `volume_down` or `mute` on each key press |
 | `switch.devialet_ir_direct_speaker_control` | ON: the ESP drives the speaker itself. OFF: only the event fires |
-| `text.devialet_ir_speaker_address` | IP or host of the Phantom used for direct control |
+| `text.devialet_ir_speaker_address` | Leave empty to find a Phantom automatically, or set the IP or `.local` name of the one to control |
 | `sensor.devialet_ir_last_ir_code` | Last decoded NEC code, handy to map another remote |
 
 Also add Home Assistant's built-in **Devialet** integration to get the Phantom as a media player.
