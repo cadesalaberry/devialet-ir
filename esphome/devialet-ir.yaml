@@ -59,6 +59,9 @@ wifi:
   ap:
     ssid: "Devialet-IR Fallback"
     password: !secret fallback_ap_password
+  # Find the speaker now, so the first key press doesn't have to
+  on_connect:
+    - script.execute: find_speaker
 
 captive_portal:
 
