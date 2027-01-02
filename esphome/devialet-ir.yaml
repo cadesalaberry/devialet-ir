@@ -85,8 +85,9 @@ globals:
     type: uint32_t
     restore_value: false
     initial_value: "0"
-  # Time of the last step triggered by holding the key
-  - id: last_replay_ms
+  # Time the last volume step was sent. Frames received while it was sent are
+  # handled late, so hold timing counts from here and not from when they arrived.
+  - id: last_step_ms
     type: uint32_t
     restore_value: false
     initial_value: "0"
@@ -254,8 +255,7 @@ script:
           id(last_command_ms) = now;
           if (id(last_command) == "mute") return; // don't toggle mute on hold
           if (now - id(press_start_ms) < ${hold_delay_ms}) return;
-          if (now - id(last_replay_ms) < ${hold_interval_ms}) return;
-          id(last_replay_ms) = now;
+          if (now - id(last_step_ms) < ${hold_interval_ms}) return;
           id(handle_command).execute(id(last_command));
 
   - id: handle_command
@@ -281,6 +281,7 @@ script:
                       id: change_volume
                       delta: !lambda 'return cmd == "volume_up" ? ${volume_step} : -${volume_step};'
                   - script.wait: change_volume
+      - lambda: id(last_step_ms) = millis();
 
   - id: find_speaker
     mode: single
