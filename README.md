@@ -76,6 +76,7 @@ The device is discovered automatically (Settings → Devices & services → ESPH
 | `switch.devialet_ir_direct_speaker_control` | ON: the ESP drives the speaker itself. OFF: only the event fires |
 | `text.devialet_ir_speaker_address` | Leave empty to find a Phantom automatically, or set the IP or `.local` name of the one to control |
 | `sensor.devialet_ir_last_ir_code` | Last decoded NEC code, handy to map another remote |
+| `sensor.devialet_ir_last_speaker_error` | Why the last key press could not reach the speaker (for example *Speaker unreachable at 192.168.1.31*) |
 
 Also add Home Assistant's built-in **Devialet** integration to get the Phantom as a media player.
 To let Home Assistant handle the keys instead of the ESP, turn the direct control switch off and use
@@ -83,7 +84,7 @@ To let Home Assistant handle the keys instead of the ESP, turn the direct contro
 
 ## Behaviour
 
-- A tap changes the volume by 2% (`volume_step`). Holding a key repeats after 400 ms, at most every 200 ms (`hold_delay_ms`, `hold_interval_ms`).
+- A tap changes the volume by 2% (`volume_step`), also with remotes that repeat the full code while a key is down, like the Siri Remote. Holding a key repeats after 400 ms, at most every 200 ms (`hold_delay_ms`, `hold_interval_ms`).
 - Mute reads the speaker's current state and toggles it.
 
 ### Using another remote
