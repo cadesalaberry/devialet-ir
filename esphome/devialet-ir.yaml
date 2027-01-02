@@ -256,6 +256,7 @@ script:
           if (id(last_command) == "mute") return; // don't toggle mute on hold
           if (now - id(press_start_ms) < ${hold_delay_ms}) return;
           if (now - id(last_step_ms) < ${hold_interval_ms}) return;
+          if (id(handle_command).is_running()) return;
           id(handle_command).execute(id(last_command));
 
   - id: handle_command
